@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Defence Standardisation – Report System | Bengaluru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/static.css') }}"/>
+</head>
+<body>
+
+<!-- ── Particle Canvas ─────────────────────────────────── -->
+<canvas id="particles"></canvas>
+
+<!-- ── Scanline overlay ───────────────────────────────── -->
+<div class="scanlines"></div>
+
+<!-- ── NAV ────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-emblem">
+      <div class="emblem-ring r1"></div>
+      <div class="emblem-ring r2"></div>
+      <div class="emblem-core">DS</div>
+    </div>
+    <span class="nav-title">DefStd <span class="accent">BLR</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home" class="nav-link active">Home</a></li>
+    <li><a href="#features" class="nav-link">Features</a></li>
+    <li><a href="/dashboard" class="nav-link nav-cta">Launch System</a></li>
+  </ul>
+  <div class="nav-status">
+    <span class="status-dot"></span>
+    <span class="status-text">SYSTEM ONLINE</span>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────── -->
+<section id="home" class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-pulse"></span>
+      CLASSIFIED INTELLIGENCE SYSTEM — AUTHORISED ACCESS ONLY
+    </div>
+
+    <div class="hero-emblem-large">
+      <svg viewBox="0 0 200 200" class="emblem-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1"/>
+            <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1"/>
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="95" fill="none" stroke="url(#g1)" stroke-width="2" opacity="0.6" class="anim-ring-1"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#2E6DA4" stroke-width="1.5" opacity="0.8" class="anim-ring-2"/>
+        <circle cx="100" cy="100" r="60" fill="#0D2240" opacity="0.9"/>
+        <!-- Star of India stylised -->
+        <polygon points="100,30 112,70 155,70 122,93 134,133 100,110 66,133 78,93 45,70 88,70" fill="none" stroke="url(#g1)" stroke-width="1.5"/>
+        <text x="100" y="108" font-family="Orbitron" font-size="13" fill="#FFD700" text-anchor="middle" font-weight="700">DS BLR</text>
+        <path d="M 55 155 Q 100 175 145 155" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="title-line-1">Welcome to</span>
+      <span class="title-line-2">Defence Standardisation</span>
+      <span class="title-line-3 accent-text">Bengaluru</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Advanced Codification & Report Intelligence System<br/>
+      <span class="sub-small">Powered by Data Analytics | NSN Management | Multi-Period Reporting</span>
+    </p>
+
+    <div class="hero-stats-row">
+      <div class="hs-card" data-val="500" data-suffix="">
+        <div class="hs-num" id="sc1">0</div>
+        <div class="hs-label">Items Processed</div>
+      </div>
+      <div class="hs-card" data-val="17" data-suffix="">
+        <div class="hs-num" id="sc2">0</div>
+        <div class="hs-label">Data Parameters</div>
+      </div>
+      <div class="hs-card" data-val="4" data-suffix="">
+        <div class="hs-num" id="sc3">0</div>
+        <div class="hs-label">Report Types</div>
+      </div>
+      <div class="hs-card" data-val="99" data-suffix="%">
+        <div class="hs-num" id="sc4">0</div>
+        <div class="hs-label">Accuracy Engine</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="/dashboard" class="btn-primary">
+        <span class="btn-icon">&#9654;</span>
+        Launch Dashboard
+        <div class="btn-shine"></div>
+      </a>
+      <a href="#features" class="btn-secondary">Explore Features</a>
+    </div>
+  </div>
+
+  <!-- right side HUD panel -->
+  <div class="hero-hud">
+    <div class="hud-panel">
+      <div class="hud-header">SYSTEM STATUS</div>
+      <div class="hud-row"><span class="hud-label">Training Dataset</span><span class="hud-val green">LOADED</span></div>
+      <div class="hud-row"><span class="hud-label">Analytics Engine</span><span class="hud-val green">ONLINE</span></div>
+      <div class="hud-row"><span class="hud-label">Report Generator</span><span class="hud-val green">READY</span></div>
+      <div class="hud-row"><span class="hud-label">NSN Database</span><span class="hud-val green">SYNCED</span></div>
+      <div class="hud-row"><span class="hud-label">Export Module</span><span class="hud-val yellow">STANDBY</span></div>
+      <div class="hud-divider"></div>
+      <div class="hud-row"><span class="hud-label">Classification</span><span class="hud-val accent">RESTRICTED</span></div>
+      <div class="hud-row"><span class="hud-label">Organisation</span><span class="hud-val">DPSU/AHSP</span></div>
+      <div class="hud-mini-bar">
+        <div class="bar-label">System Load</div>
+        <div class="bar-track"><div class="bar-fill" style="width:32%"></div></div>
+      </div>
+      <div class="hud-mini-bar">
+        <div class="bar-label">Data Integrity</div>
+        <div class="bar-track"><div class="bar-fill green-fill" style="width:98%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ─────────────────────────────────────────── -->
+<section id="features" class="features-section">
+  <div class="section-header">
+    <div class="sh-line"></div>
+    <h2 class="section-title">System Capabilities</h2>
+    <div class="sh-line"></div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feat-card" data-delay="0">
+      <div class="feat-icon">📊</div>
+      <h3>Intelligent Analysis</h3>
+      <p>Upload any Excel dataset with NSN codification data. The engine automatically parses, validates, and trains on your data for precise report generation.</p>
+      <div class="feat-tag">AI Powered</div>
+    </div>
+    <div class="feat-card" data-delay="100">
+      <div class="feat-icon">📅</div>
+      <h3>Multi-Period Reports</h3>
+      <p>Generate Monthly, Quarterly, Half-Yearly, and Annual codification summaries. Each report mirrors the standard Defence Standardisation format.</p>
+      <div class="feat-tag">4 Report Types</div>
+    </div>
+    <div class="feat-card" data-delay="200">
+      <div class="feat-icon">🎯</div>
+      <h3>Accuracy Metrics</h3>
+      <p>Every report includes accuracy percentage, NSN allotment tracking, pending analysis, and DPSU-wise performance breakdown.</p>
+      <div class="feat-tag">Real-time Stats</div>
+    </div>
+    <div class="feat-card" data-delay="300">
+      <div class="feat-icon">📁</div>
+      <h3>Excel Export</h3>
+      <p>Reports exported as professional formatted Excel files — matching official codification summary format used by Defence Standardisation HQ.</p>
+      <div class="feat-tag">Professional Format</div>
+    </div>
+    <div class="feat-card" data-delay="400">
+      <div class="feat-icon">🏛️</div>
+      <h3>DPSU Tracking</h3>
+      <p>Track items across BEL, HAL, BEML, BHEL, MIDHANI and other DPSUs. Service-wise breakdown for Army, Navy, and Airforce.</p>
+      <div class="feat-tag">Multi-DPSU</div>
+    </div>
+    <div class="feat-card" data-delay="500">
+      <div class="feat-icon">🔒</div>
+      <h3>Offline Ready</h3>
+      <p>Fully operational without internet. All processing happens locally — your sensitive defence data never leaves your premises.</p>
+      <div class="feat-tag">Secure & Local</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-emblem">DS BLR</div>
+      <p>Defence Standardisation, Bengaluru</p>
+      <p class="footer-sub">Codification Intelligence System</p>
+    </div>
+    <div class="footer-info">
+      <p class="footer-label">For Official Use Only</p>
+      <p>This system is intended for authorised personnel of Defence Standardisation, Bengaluru only.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Defence Standardisation, Bengaluru</span>
+    <span class="footer-dev">Developed by <strong>Cobra Tech, ABVGIET Shimla</strong></span>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>

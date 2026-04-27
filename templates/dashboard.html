@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dashboard — DefStd Report System</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/static.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}"/>
+</head>
+<body class="db-body">
+<canvas id="particles" style="opacity:0.3"></canvas>
+
+<!-- ── Sidebar ─────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-emblem">DS</div>
+    <div>
+      <div class="sb-title">DefStd BLR</div>
+      <div class="sb-sub">Report System</div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <a href="#upload-section" class="sb-link active" data-section="upload">
+      <span class="sb-icon">⬆</span> Upload Dataset
+    </a>
+    <a href="#analyze-section" class="sb-link" data-section="analyze">
+      <span class="sb-icon">🔬</span> Analyze Data
+    </a>
+    <a href="#report-section" class="sb-link" data-section="report">
+      <span class="sb-icon">📋</span> Generate Report
+    </a>
+    <a href="#history-section" class="sb-link" data-section="history">
+      <span class="sb-icon">📁</span> Report History
+    </a>
+  </nav>
+  <div class="sb-footer">
+    <a href="/" class="sb-home-link">← Back to Home</a>
+    <div class="sb-credits">Cobra Tech<br/>ABVGIET Shimla</div>
+  </div>
+</aside>
+
+<!-- ── Main Content ─────────────────────────────────────── -->
+<main class="db-main">
+
+  <!-- Top bar -->
+  <div class="db-topbar">
+    <div class="db-topbar-left">
+      <h1 class="db-page-title">Codification Intelligence Dashboard</h1>
+      <span class="db-page-sub">Defence Standardisation, Bengaluru</span>
+    </div>
+    <div class="db-topbar-right">
+      <div class="db-status">
+        <span class="status-dot blink"></span>
+        <span>LIVE</span>
+      </div>
+      <div class="db-clock" id="dbClock"></div>
+    </div>
+  </div>
+
+  <!-- KPI Strip -->
+  <div class="kpi-strip" id="kpiStrip">
+    <div class="kpi-box">
+      <div class="kpi-val" id="kpi-total">—</div>
+      <div class="kpi-lbl">Total Items</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-val" id="kpi-nsn">—</div>
+      <div class="kpi-lbl">NSN Allotted</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-val" id="kpi-fwd">—</div>
+      <div class="kpi-lbl">Forwarded</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-val" id="kpi-ret">—</div>
+      <div class="kpi-lbl">Returned</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-val accent" id="kpi-acc">—</div>
+      <div class="kpi-lbl">Accuracy %</div>
+    </div>
+    <div class="kpi-box danger">
+      <div class="kpi-val" id="kpi-pend">—</div>
+      <div class="kpi-lbl">Pending</div>
+    </div>
+  </div>
+
+  <!-- ── STEP 1: UPLOAD ──────────────────────────────── -->
+  <section class="db-section active" id="upload-section">
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-icon">⬆</div>
+        <div>
+          <h2 class="sc-title">Step 1 — Upload Dataset</h2>
+          <p class="sc-sub">Upload your Excel file (.xlsx) containing NSN codification data</p>
+        </div>
+        <div class="step-badge">01</div>
+      </div>
+
+      <div class="upload-zone" id="uploadZone">
+        <div class="uz-inner">
+          <div class="uz-icon">📂</div>
+          <div class="uz-title">Drag & Drop Excel File Here</div>
+          <div class="uz-sub">or click to browse</div>
+          <div class="uz-formats">Supported: .xlsx, .xls</div>
+          <input type="file" id="fileInput" accept=".xlsx,.xls" hidden/>
+          <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+            Choose File
+          </button>
+        </div>
+        <div class="uz-progress" id="uzProgress" style="display:none">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-label" id="progressLabel">Uploading...</div>
+        </div>
+      </div>
+
+      <!-- Training Data option -->
+      <div class="use-training">
+        <div class="ut-divider"><span>— OR —</span></div>
+        <button class="btn-use-training" id="useTrainingBtn">
+          🗃️ Use Pre-loaded Training Dataset (500 records)
+        </button>
+        <p class="ut-note">Uses the Defence Standardisation dataset included with this system</p>
+      </div>
+
+      <!-- Preview Table -->
+      <div class="preview-box" id="previewBox" style="display:none">
+        <div class="preview-header">
+          <span class="ph-title">📋 Data Preview</span>
+          <span class="ph-info" id="previewInfo"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="preview-table" id="previewTable"></table>
+        </div>
+        <button class="btn-next" id="goAnalyze">
+          Next: Analyze Data →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STEP 2: ANALYZE ────────────────────────────── -->
+  <section class="db-section" id="analyze-section">
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-icon">🔬</div>
+        <div>
+          <h2 class="sc-title">Step 2 — Data Analysis</h2>
+          <p class="sc-sub">Deep-dive into your codification dataset</p>
+        </div>
+        <div class="step-badge">02</div>
+      </div>
+
+      <div class="analyze-grid">
+        <div class="ag-card" id="dpsuChart">
+          <div class="ag-title">DPSU Distribution</div>
+          <div class="chart-area" id="dpsuBars"></div>
+        </div>
+        <div class="ag-card" id="ncbChart">
+          <div class="ag-title">Service-wise Breakdown</div>
+          <div class="chart-area" id="ncbBars"></div>
+        </div>
+        <div class="ag-card wide" id="equipChart">
+          <div class="ag-title">Top 10 Equipment Types</div>
+          <div class="chart-area" id="equipBars"></div>
+        </div>
+        <div class="ag-card" id="statusPie">
+          <div class="ag-title">Processing Status</div>
+          <div class="chart-area" id="statusChart"></div>
+        </div>
+        <div class="ag-card" id="accuracyCard">
+          <div class="ag-title">Accuracy Gauge</div>
+          <div class="chart-area" id="accuracyGauge"></div>
+        </div>
+      </div>
+
+      <button class="btn-next" id="goReport">
+        Next: Generate Report →
+      </button>
+    </div>
+  </section>
+
+  <!-- ── STEP 3: REPORT ─────────────────────────────── -->
+  <section class="db-section" id="report-section">
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-icon">📋</div>
+        <div>
+          <h2 class="sc-title">Step 3 — Generate Report</h2>
+          <p class="sc-sub">Select report type and parameters, then generate</p>
+        </div>
+        <div class="step-badge">03</div>
+      </div>
+
+      <!-- Report Type Selector -->
+      <div class="report-type-grid">
+        <div class="rt-card active" data-type="monthly">
+          <div class="rt-icon">📅</div>
+          <div class="rt-title">Monthly</div>
+          <div class="rt-sub">Single month summary</div>
+          <div class="rt-badge ready">ACTIVE</div>
+        </div>
+        <div class="rt-card" data-type="quarterly">
+          <div class="rt-icon">📊</div>
+          <div class="rt-title">Quarterly</div>
+          <div class="rt-sub">Q1 / Q2 / Q3 / Q4</div>
+          <div class="rt-badge coming">READY</div>
+        </div>
+        <div class="rt-card" data-type="halfyearly">
+          <div class="rt-icon">🗓️</div>
+          <div class="rt-title">Half-Yearly</div>
+          <div class="rt-sub">H1 / H2 report</div>
+          <div class="rt-badge coming">READY</div>
+        </div>
+        <div class="rt-card" data-type="annual">
+          <div class="rt-icon">📆</div>
+          <div class="rt-title">Annual</div>
+          <div class="rt-sub">Full year summary</div>
+          <div class="rt-badge coming">READY</div>
+        </div>
+      </div>
+
+      <!-- Dynamic Parameters -->
+      <div class="report-params" id="reportParams">
+        <div class="rp-row">
+          <label class="rp-label">Year</label>
+          <select class="rp-select" id="paramYear">
+            <option>2026</option><option>2025</option><option>2024</option><option>2023</option>
+          </select>
+        </div>
+        <div class="rp-row" id="paramMonthRow">
+          <label class="rp-label">Month</label>
+          <select class="rp-select" id="paramMonth">
+            <option value="1">January</option><option value="2">February</option>
+            <option value="3">March</option><option value="4">April</option>
+            <option value="5">May</option><option value="6">June</option>
+            <option value="7">July</option><option value="8">August</option>
+            <option value="9">September</option><option value="10">October</option>
+            <option value="11">November</option><option value="12">December</option>
+          </select>
+        </div>
+        <div class="rp-row" id="paramQuarterRow" style="display:none">
+          <label class="rp-label">Quarter</label>
+          <select class="rp-select" id="paramQuarter">
+            <option value="1">Q1 (Jan–Mar)</option><option value="2">Q2 (Apr–Jun)</option>
+            <option value="3">Q3 (Jul–Sep)</option><option value="4">Q4 (Oct–Dec)</option>
+          </select>
+        </div>
+        <div class="rp-row" id="paramHalfRow" style="display:none">
+          <label class="rp-label">Half</label>
+          <select class="rp-select" id="paramHalf">
+            <option value="1">H1 (Jan–Jun)</option><option value="2">H2 (Jul–Dec)</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-generate" id="generateBtn">
+        <span id="genBtnTxt">⚡ Generate Report</span>
+        <div class="gen-loader" id="genLoader" style="display:none"></div>
+      </button>
+
+      <!-- Result card -->
+      <div class="result-card" id="resultCard" style="display:none">
+        <div class="rc-header">
+          <span class="rc-icon">✅</span>
+          <h3 class="rc-title">Report Generated Successfully!</h3>
+        </div>
+        <div class="rc-stats" id="rcStats"></div>
+        <div class="rc-accuracy" id="rcAccuracy"></div>
+        <a class="btn-download" id="downloadBtn" href="#">
+          ⬇ Download Excel Report
+        </a>
+        <button class="btn-new-report" id="newReportBtn">Generate Another</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STEP 4: HISTORY ────────────────────────────── -->
+  <section class="db-section" id="history-section">
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-icon">📁</div>
+        <div>
+          <h2 class="sc-title">Report History</h2>
+          <p class="sc-sub">Previously generated reports this session</p>
+        </div>
+        <div class="step-badge">04</div>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No reports generated yet. Go to Step 3 to generate your first report.</div>
+      </div>
+    </div>
+  </section>
+
+</main><!-- /db-main -->
+
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
